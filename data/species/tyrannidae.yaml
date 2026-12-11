@@ -1,0 +1,27 @@
+# Dataset 1: Tyrannidae (tyrant flycatchers). 21 species, 6 genera. The curated clips used in the paper
+# (Xeno-Canto recordings trimmed by hand to 5 s in Raven Pro) are not distributed; the tree is in
+# data/trees/tyrannidae/. Place your own clips under dataset.clips_dir/<folder>/*.wav.
+name: tyrannidae
+tree_backbone: Ericson Stage 2
+species:
+  - {xc: "Empidonax virescens",       folder: Empidonax_virescens,       tip: Empidonax_virescens,       label: "E. virescens"}
+  - {xc: "Empidonax alnorum",         folder: Empidonax_alnorum,         tip: Empidonax_alnorum,         label: "E. alnorum"}
+  - {xc: "Empidonax traillii",        folder: Empidonax_traillii,        tip: Empidonax_traillii,        label: "E. traillii"}
+  - {xc: "Empidonax flaviventris",    folder: Empidonax_flaviventris,    tip: Empidonax_flaviventris,    label: "E. flaviventris"}
+  - {xc: "Empidonax difficilis",      folder: Empidonax_difficilis,      tip: Empidonax_difficilis,      label: "E. difficilis"}
+  - {xc: "Empidonax fulvifrons",      folder: Empidonax_fulvifrons,      tip: Empidonax_fulvifrons,      label: "E. fulvifrons"}
+  - {xc: "Empidonax hammondii",       folder: Empidonax_hammondii,       tip: Empidonax_hammondii,       label: "E. hammondii"}
+  - {xc: "Empidonax minimus",         folder: Empidonax_minimus,         tip: Empidonax_minimus,         label: "E. minimus"}
+  - {xc: "Empidonax wrightii",        folder: Empidonax_wrightii,        tip: Empidonax_wrightii,        label: "E. wrightii"}
+  - {xc: "Contopus virens",           folder: Contopus_virens,           tip: Contopus_virens,           label: "C. virens"}
+  - {xc: "Contopus sordidulus",       folder: Contopus_sordidulus,       tip: Contopus_sordidulus,       label: "C. sordidulus"}
+  - {xc: "Contopus pertinax",         folder: Contopus_pertinax,         tip: Contopus_pertinax,         label: "C. pertinax"}
+  - {xc: "Sayornis phoebe",           folder: Sayornis_phoebe,           tip: Sayornis_phoebe,           label: "S. phoebe"}
+  - {xc: "Sayornis saya",             folder: Sayornis_saya,             tip: Sayornis_saya,             label: "S. saya"}
+  - {xc: "Sayornis nigricans",        folder: Sayornis_nigricans,        tip: Sayornis_nigricans,        label: "S. nigricans"}
+  - {xc: "Tyrannus forficatus",       folder: Tyrannus_forficatus,       tip: Tyrannus_forficatus,       label: "T. forficatus"}
+  - {xc: "Tyrannus couchii",          folder: Tyrannus_couchii,          tip: Tyrannus_couchii,          label: "T. couchii"}
+  - {xc: "Tyrannus vociferans",       folder: Tyrannus_vociferans,       tip: Tyrannus_vociferans,       label: "T. vociferans"}
+  - {xc: "Myiarchus sagrae",          folder: Myiarchus_sagrae,          tip: Myiarchus_sagrae,          label: "M. sagrae"}
+  - {xc: "Myiarchus tuberculifer",    folder: Myiarchus_tuberculifer,    tip: Myiarchus_tuberculifer,    label: "M. tuberculifer"}
+  - {xc: "Myiodynastes luteiventris", folder: Myiodynastes_luteiventris, tip: Myiodynastes_luteiventris, label: "M. luteiventris"}

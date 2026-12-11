@@ -1,0 +1,65 @@
+# Dataset 2: Paridae (19 tit, chickadee and titmouse species from Xeno-Canto); identical to config.yaml.
+# Paper: Table 1 and Table 2, "Dataset 2" rows. Hyperparameters: K=20, alpha=0.3, nugget 1e-3, B=3,
+# temperature 0.6, gamma=0.25, nearest-trait anchored lift.
+#   bash process_data.sh [config]            # Xeno-Canto download -> 5 s clips -> consensus tree
+#   bash run_asr.sh      [config] [stage]    # encode -> train W -> ancestral audio   (stage: encode|train|generate|all)
+#   bash eval.sh         [config] [mode]     # metrics on the generated audio          (mode: phylo|quality|all)
+# Any entry can be overridden on the command line, e.g. `python -m src.run --set asr.temperature=0.8`.
+
+dataset:
+  name: paridae
+  species: data/species/paridae.yaml        # Xeno-Canto names, clip folders, tree tip names
+  clips_dir: data/clips/paridae             # <folder>/*.wav, mono 16 kHz, 5 s (written by process_data.sh)
+  tree: data/trees/paridae/paridae.nwk      # consensus tree; tips must match the species table
+  max_clips_per_species: null               # null = encode every clip
+
+download:                                   # process_data.sh
+  frozen_ids: data/frozen/paridae_xc_ids.csv  # the 1,515 recordings used in the paper; null = query the API
+  max_per_species: 80                       # API mode: recordings per species, best quality first
+  min_quality: B                            # API mode: keep Xeno-Canto quality ratings A..min_quality
+  min_duration: 3.0                         # seconds; shorter recordings are skipped
+  exclude_types: [alarm, drumming, mechanical]
+  clip_duration: 5.0                        # the loudest 5 s window is kept; shorter files are zero-padded
+  sample_rate: 16000
+  keep_mp3: false
+  tree_posterior: data/trees/paridae/paridae_posterior.nex   # BirdTree posterior sample (1000 trees)
+  tree_backbone: Hackett All Species
+  tree_out: data/trees/paridae/paridae.nwk
+
+pretrained:                                 # frozen Make-An-Audio 2 VAE and BigVGAN vocoder, see checkpoints/README.md
+  vae_weights: checkpoints/vae_weights_1d.pth
+  vocoder_dir: checkpoints/bigvgan
+
+trait:                                      # tree-metric trait projection W (Sec. 3.2)
+  dim: 20                                   # K
+  steps: 1500                               # Adam steps
+  lr: 0.01
+  init_std: 0.05                            # A ~ N(0, init_std^2)
+  chol_eps: 1.0e-6                          # epsilon of the Cholesky reparametrization
+  trim_alpha: 0.3                           # trimmed-mean species aggregation (also used downstream)
+  seed: 0
+
+asr:                                        # ancestral inference + anchored inverse lift (Secs. 3.3-3.4)
+  evo_model: bm                             # bm | ou | pagel_lambda | pagel_delta
+  evo_param: 0.0                            # OU alpha, Pagel lambda or delta (ignored for bm)
+  nugget: 1.0e-3                            # lambda added to the tip covariance diagonal
+  n_samples: 3                              # B posterior samples per internal node
+  temperature: 0.6                          # tau
+  residual_gamma: 0.25                      # gamma
+  anchor: nn_trait                          # nn_trait (paper) | nn_species | mean
+  seed: 0
+  residual_seed: 42
+  decode: true                              # VAE decoder + BigVGAN -> wav; false keeps latents only
+  save_mels: true
+  family_dirs: true                         # per-node folders with the ancestor and its children's audio
+  family_tip_examples: 2
+
+eval:                                       # eval.sh
+  birdnet_threads: 4
+  max_ref_clips: 50                         # real clips per species used as the reference set
+  pann: true                                # FAD-PANN (panns-inference)
+  clap: true                                # FAD-CLAP (laion-clap)
+
+output:
+  work_dir: runs/paridae                    # latents.pt, trait_W.pt, asr/, eval/
+  gpu: "0"                                  # CUDA_VISIBLE_DEVICES; falls back to CPU

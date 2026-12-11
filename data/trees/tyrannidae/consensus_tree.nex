@@ -1,0 +1,55 @@
+#NEXUS
+[R-package APE, Mon Feb 16 21:54:09 2026]
+
+BEGIN TAXA;
+	DIMENSIONS NTAX = 21;
+	TAXLABELS
+		Myiarchus_sagrae
+		Myiarchus_tuberculifer
+		Myiodynastes_luteiventris
+		Tyrannus_forficatus
+		Tyrannus_couchii
+		Tyrannus_vociferans
+		Contopus_pertinax
+		Empidonax_fulvifrons
+		Empidonax_hammondii
+		Empidonax_minimus
+		Empidonax_wrightii
+		Empidonax_alnorum
+		Empidonax_traillii
+		Empidonax_flaviventris
+		Empidonax_difficilis
+		Empidonax_virescens
+		Contopus_virens
+		Contopus_sordidulus
+		Sayornis_nigricans
+		Sayornis_phoebe
+		Sayornis_saya
+	;
+END;
+BEGIN TREES;
+	TRANSLATE
+		1	Myiarchus_sagrae,
+		2	Myiarchus_tuberculifer,
+		3	Myiodynastes_luteiventris,
+		4	Tyrannus_forficatus,
+		5	Tyrannus_couchii,
+		6	Tyrannus_vociferans,
+		7	Contopus_pertinax,
+		8	Empidonax_fulvifrons,
+		9	Empidonax_hammondii,
+		10	Empidonax_minimus,
+		11	Empidonax_wrightii,
+		12	Empidonax_alnorum,
+		13	Empidonax_traillii,
+		14	Empidonax_flaviventris,
+		15	Empidonax_difficilis,
+		16	Empidonax_virescens,
+		17	Contopus_virens,
+		18	Contopus_sordidulus,
+		19	Sayornis_nigricans,
+		20	Sayornis_phoebe,
+		21	Sayornis_saya
+	;
+	TREE * UNTITLED = [&R] (((1:3.815215289,2:3.815215289)1:5.087925464,(3:5.94118166,(4:4.207737392,(5:2.931141553,6:2.931141553)0.5841:1.276595839)1:1.733444269)1:2.961959092)1:2.520666861,(7:8.350869475,((((((8:3.431818198,(9:3.067648309,(10:2.835409764,11:2.835409764)0.6643:0.2322385448)1:0.3641698895)1:0.4503820205,(12:1.465384367,13:1.465384367)1:2.416815853)1:1.011193716,(14:2.721357516,15:2.721357517)1:2.172036419)0.9305:0.1505671124,16:5.043961048)1:0.09948854892,(17:2.387353448,18:2.387353449)1:2.756096148)1:0.5504828554,((19:0.7383707889,20:0.7383707889)1:3.527680867,21:4.266051656)1:1.427880796)1:2.656937024)1:3.072938138)NA;
+END;

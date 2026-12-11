@@ -1,0 +1,63 @@
+# Dataset 1: Tyrannidae (21 tyrant flycatcher species). The paper's curated clips are not distributed:
+# put your own 5 s / 16 kHz clips under data/clips/tyrannidae/<Genus_species>/*.wav, or run
+# process_data.sh to download Xeno-Canto recordings for the same species (an uncurated substitute).
+# The consensus tree (BirdTree Ericson Stage 2 backbone, MCC over 10,000 trees) was built with
+# data/trees/tyrannidae/bird_phylo_trees.R and ships with the repository.
+
+dataset:
+  name: tyrannidae
+  species: data/species/tyrannidae.yaml
+  clips_dir: data/clips/tyrannidae
+  tree: data/trees/tyrannidae/consensus_tree.nex
+  max_clips_per_species: null
+
+download:
+  frozen_ids: null                          # no frozen list: the paper's Dataset 1 was curated by hand
+  max_per_species: 80
+  min_quality: B
+  min_duration: 3.0
+  exclude_types: [alarm, drumming, mechanical]
+  clip_duration: 5.0
+  sample_rate: 16000
+  keep_mp3: false
+  tree_posterior: null                      # tree built in R; see data/trees/tyrannidae/README.md
+  tree_backbone: Ericson Stage 2
+  tree_out: data/trees/tyrannidae/consensus_tree.nex
+
+pretrained:
+  vae_weights: checkpoints/vae_weights_1d.pth
+  vocoder_dir: checkpoints/bigvgan
+
+trait:
+  dim: 20
+  steps: 1500
+  lr: 0.01
+  init_std: 0.05
+  chol_eps: 1.0e-6
+  trim_alpha: 0.3
+  seed: 0
+
+asr:
+  evo_model: bm
+  evo_param: 0.0
+  nugget: 1.0e-3
+  n_samples: 3
+  temperature: 0.6
+  residual_gamma: 0.25
+  anchor: nn_trait
+  seed: 0
+  residual_seed: 42
+  decode: true
+  save_mels: true
+  family_dirs: true
+  family_tip_examples: 2
+
+eval:
+  birdnet_threads: 4
+  max_ref_clips: 50
+  pann: true
+  clap: true
+
+output:
+  work_dir: runs/tyrannidae
+  gpu: "0"

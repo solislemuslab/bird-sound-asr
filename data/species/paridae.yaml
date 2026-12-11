@@ -1,0 +1,27 @@
+# Dataset 2: Paridae (tits, chickadees, titmice). 19 species, 6 IOC genera, all recordings from Xeno-Canto.
+#   xc     scientific name used for the Xeno-Canto query (IOC taxonomy)
+#   folder clip folder under dataset.clips_dir
+#   tip    tip name in the BirdTree (Jetz et al. 2012) tree, whose taxonomy lumps
+#          Cyanistes / Periparus / Lophophanes / Poecile under Parus
+name: paridae
+tree_backbone: Hackett All Species
+species:
+  - {xc: "Parus major",              folder: Parus_major,              tip: Parus_major,              label: "P. major"}
+  - {xc: "Cyanistes caeruleus",      folder: Cyanistes_caeruleus,      tip: Parus_caeruleus,          label: "C. caeruleus"}
+  - {xc: "Cyanistes teneriffae",     folder: Cyanistes_teneriffae,     tip: Parus_teneriffae,         label: "C. teneriffae"}
+  - {xc: "Periparus ater",           folder: Periparus_ater,           tip: Parus_ater,               label: "P. ater"}
+  - {xc: "Lophophanes cristatus",    folder: Lophophanes_cristatus,    tip: Parus_cristatus,          label: "L. cristatus"}
+  - {xc: "Poecile palustris",        folder: Poecile_palustris,        tip: Parus_palustris,          label: "Po. palustris"}
+  - {xc: "Poecile montanus",         folder: Poecile_montanus,         tip: Parus_montanus,           label: "Po. montanus"}
+  - {xc: "Poecile atricapillus",     folder: Poecile_atricapillus,     tip: Parus_atricapillus,       label: "Po. atricapillus"}
+  - {xc: "Poecile carolinensis",     folder: Poecile_carolinensis,     tip: Parus_carolinensis,       label: "Po. carolinensis"}
+  - {xc: "Poecile gambeli",          folder: Poecile_gambeli,          tip: Parus_gambeli,            label: "Po. gambeli"}
+  - {xc: "Poecile sclateri",         folder: Poecile_sclateri,         tip: Parus_sclateri,           label: "Po. sclateri"}
+  - {xc: "Poecile rufescens",        folder: Poecile_rufescens,        tip: Parus_rufescens,          label: "Po. rufescens"}
+  - {xc: "Poecile hudsonicus",       folder: Poecile_hudsonicus,       tip: Parus_hudsonicus,         label: "Po. hudsonicus"}
+  - {xc: "Poecile cinctus",          folder: Poecile_cinctus,          tip: Parus_cinctus,            label: "Po. cinctus"}
+  - {xc: "Baeolophus bicolor",       folder: Baeolophus_bicolor,       tip: Baeolophus_bicolor,       label: "B. bicolor"}
+  - {xc: "Baeolophus inornatus",     folder: Baeolophus_inornatus,     tip: Baeolophus_inornatus,     label: "B. inornatus"}
+  - {xc: "Baeolophus ridgwayi",      folder: Baeolophus_ridgwayi,      tip: Baeolophus_ridgwayi,      label: "B. ridgwayi"}
+  - {xc: "Baeolophus wollweberi",    folder: Baeolophus_wollweberi,    tip: Baeolophus_wollweberi,    label: "B. wollweberi"}
+  - {xc: "Baeolophus atricristatus", folder: Baeolophus_atricristatus, tip: Baeolophus_atricristatus, label: "B. atricristatus"}

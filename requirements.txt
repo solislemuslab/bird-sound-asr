@@ -1,0 +1,16 @@
+# Core pipeline (encode / train W / ancestral inference / decode). Install with: pip install -r requirements.txt
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+librosa>=0.10
+soundfile>=0.12
+tqdm>=4.65
+matplotlib>=3.7          # mel-spectrogram PNGs
+omegaconf>=2.3           # BigVGAN vocoder config
+biopython>=1.83          # NEXUS / Newick trees
+pyyaml
+
+# Evaluation only (bash eval.sh)
+birdnet-analyzer         # BirdNET V2.4 embeddings (pulls TensorFlow)
+panns-inference          # FAD-PANN
+laion-clap               # FAD-CLAP
